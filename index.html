@@ -247,9 +247,9 @@ label{font-size:14px;font-weight:600}
 <div style="flex:1 1 420px;min-width:0">
 <h2 class="h2" style="margin-bottom:14px">Get a free demo of your new site</h2>
 <p style="margin:0 0 18px;font-size:18px;line-height:1.6;color:#C9CED9">Send us your business name and current website. We'll build a preview with your services and send it over, free and with no obligation.</p>
-<p style="margin:0;font-size:16px;color:#C9CED9">Or email <a href="mailto:austinvalenti55@gmail.com" style="color:#FFC24B">austinvalenti55@gmail.com</a></p>
+<p style="margin:0;font-size:16px;color:#C9CED9">Or email <a href="mailto:hello@porchcrest.com" style="color:#FFC24B">hello@porchcrest.com</a></p>
 </div>
-<form id="contactForm" action="https://formsubmit.co/austinvalenti55@gmail.com" method="POST" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px;background:#232733;border-radius:18px;padding:28px">
+<form id="contactForm" action="https://formsubmit.co/hello@porchcrest.com" method="POST" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px;background:#232733;border-radius:18px;padding:28px">
 <input type="hidden" name="_subject" value="New Porchcrest demo request">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -259,6 +259,7 @@ label{font-size:14px;font-weight:600}
 <input class="field" id="cbiz" name="business" type="text" required>
 <label for="cmail">Email or phone</label>
 <input class="field" id="cmail" name="contact" type="text" required autocomplete="email">
+<p style="margin:0;font-size:13px;color:#9AA1AF">We only use these details to reply to you. See our <a href="/privacy.html" style="color:#FFC24B">privacy policy</a>.</p>
 <button type="submit" class="btn btn-gold" style="margin-top:6px;border:0;padding:15px;cursor:pointer;font-family:inherit">Request my free demo</button>
 <p id="formNote" style="margin:0;font-size:14px;color:#C9CED9" aria-live="polite"></p>
 </form>
@@ -269,7 +270,7 @@ label{font-size:14px;font-weight:600}
 <footer style="background:#15181E;border-top:1px solid #2A2E39;color:#9AA1AF;font-size:14px">
 <div class="wrap" style="padding-top:24px;padding-bottom:96px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
 <span>© <span id="yr">2026</span> Porchcrest. Your business, open online 24/7.</span>
-<a href="mailto:austinvalenti55@gmail.com" style="color:#9AA1AF">austinvalenti55@gmail.com</a>
+<span style="display:flex;gap:18px;flex-wrap:wrap"><a href="/privacy.html" style="color:#9AA1AF">Privacy policy</a><a href="mailto:hello@porchcrest.com" style="color:#9AA1AF">hello@porchcrest.com</a></span>
 </div>
 </footer>
 
@@ -306,13 +307,13 @@ label{font-size:14px;font-weight:600}
     e.preventDefault();
     var btn=form.querySelector('button[type=submit]');
     btn.disabled=true; note.textContent='Sending…';
-    fetch('https://formsubmit.co/ajax/austinvalenti55@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+    fetch('https://formsubmit.co/ajax/hello@porchcrest.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
       .then(function(r){return r.json();})
       .then(function(d){
         if(d && (d.success===true||d.success==='true')){form.reset();note.textContent='Thanks! We got your request and will be in touch within one business day.';}
-        else{note.textContent='Something went wrong. Please email austinvalenti55@gmail.com instead.';}
+        else{note.textContent='Something went wrong. Please email hello@porchcrest.com instead.';}
       })
-      .catch(function(){note.textContent='Something went wrong. Please email austinvalenti55@gmail.com instead.';})
+      .catch(function(){note.textContent='Something went wrong. Please email hello@porchcrest.com instead.';})
       .finally(function(){btn.disabled=false;});
   });
 })();
