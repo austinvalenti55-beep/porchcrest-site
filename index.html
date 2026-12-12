@@ -249,10 +249,11 @@ label{font-size:14px;font-weight:600}
 <p style="margin:0 0 18px;font-size:18px;line-height:1.6;color:#C9CED9">Send us your business name and current website. We'll build a preview with your services and send it over, free and with no obligation.</p>
 <p style="margin:0;font-size:16px;color:#C9CED9">Or email <a href="mailto:hello@porchcrest.com" style="color:#FFC24B">hello@porchcrest.com</a></p>
 </div>
-<form id="contactForm" action="https://formsubmit.co/hello@porchcrest.com" method="POST" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px;background:#232733;border-radius:18px;padding:28px">
-<input type="hidden" name="_subject" value="New Porchcrest demo request">
-<input type="hidden" name="_template" value="table">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<form id="contactForm" action="https://api.web3forms.com/submit" method="POST" style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px;background:#232733;border-radius:18px;padding:28px">
+<input type="hidden" name="access_key" value="7a983821-4d30-411c-b49d-61b2b3204585">
+<input type="hidden" name="subject" value="New Porchcrest demo request">
+<input type="hidden" name="from_name" value="Porchcrest website">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <label for="cname">Your name</label>
 <input class="field" id="cname" name="name" type="text" required autocomplete="name">
 <label for="cbiz">Business name and website</label>
@@ -307,10 +308,10 @@ label{font-size:14px;font-weight:600}
     e.preventDefault();
     var btn=form.querySelector('button[type=submit]');
     btn.disabled=true; note.textContent='Sending…';
-    fetch('https://formsubmit.co/ajax/hello@porchcrest.com',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
       .then(function(r){return r.json();})
       .then(function(d){
-        if(d && (d.success===true||d.success==='true')){form.reset();note.textContent='Thanks! We got your request and will be in touch within one business day.';}
+        if(d && d.success===true){form.reset();note.textContent='Thanks! We got your request and will be in touch within one business day.';}
         else{note.textContent='Something went wrong. Please email hello@porchcrest.com instead.';}
       })
       .catch(function(){note.textContent='Something went wrong. Please email hello@porchcrest.com instead.';})
